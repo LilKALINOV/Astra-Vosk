@@ -1,0 +1,19 @@
+# Build artifacts
+*.astraplugin
+target/
+
+# Binaries and libraries (runtime DLLs are packaged in lib/windows-x64/vosk_runtime.zip)
+*.dll
+*.lib
+
+# Downloaded speech recognition models and runtime state
+models/
+vosk_config.json
+
+# Frontend build artifacts
+frontend/node_modules/
+ui/app.js
+ui/App.js
+
+# Prime workspace state
+.prime/

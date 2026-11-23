@@ -1,0 +1,22 @@
+[plugin]
+min_astra_version = "0.2.7"
+id = "vosk-stt"
+name = "Vosk Speech Recognition"
+version = "0.1.0"
+description = "Offline speech recognition (STT) powered by Vosk with in-app model manager"
+author = "LilKALINOV"
+license = "MIT"
+
+[entry]
+command = "target/release/vosk_stt"
+
+[capabilities]
+stt = true
+ui_contributions = true
+
+[permissions]
+push_to_ui = { reason = "Displays model cards and download progress in the Voice settings." }
+
+[platform]
+os = ["windows"]
+arch = ["x86_64"]

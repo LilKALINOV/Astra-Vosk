@@ -1,0 +1,361 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  color-scheme: light dark;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section Header */
+.header-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.header-desc {
+  font-size: 13px;
+  color: #8e929b;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+/* Main Select Box */
+.select-box {
+  width: 100%;
+  height: 44px;
+  background: #17181c;
+  border: 1px solid #3c3f47;
+  border-radius: 12px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.select-box:hover {
+  border-color: #525661;
+  background: #1c1d22;
+}
+
+.select-box.open {
+  border-color: #72a7fe;
+}
+
+.select-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.select-chevron {
+  color: #8e929b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.select-box.open .select-chevron {
+  transform: rotate(180deg);
+}
+
+/* Primary Download Button (Closed State) */
+.btn-action-download {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  border: none;
+  background: #72a7fe;
+  color: #0b1120;
+  transition: all 0.15s ease;
+}
+
+.btn-action-download:hover {
+  background: #8bbbff;
+  transform: translateY(-1px);
+}
+
+.btn-action-download:active {
+  transform: translateY(0);
+}
+
+/* Primary Delete Button (Closed State) */
+.btn-action-delete {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  background: #25181c;
+  color: #f87171;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.btn-action-delete:hover {
+  background: #351e24;
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fca5a5;
+  transform: translateY(-1px);
+}
+
+.btn-action-delete:active {
+  transform: translateY(0);
+  background: #3f222b;
+}
+
+/* Dropdown Options Popup (Screenshot 2) */
+.dropdown-popup {
+  display: none;
+  margin-top: 8px;
+  background: #191a1f;
+  border: 1px solid #3c3f47;
+  border-radius: 14px;
+  padding: 8px;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.dropdown-popup.show {
+  display: flex;
+}
+
+/* Custom scrollbar */
+.dropdown-popup::-webkit-scrollbar {
+  width: 6px;
+}
+.dropdown-popup::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dropdown-popup::-webkit-scrollbar-thumb {
+  background: #3c3f47;
+  border-radius: 3px;
+}
+
+/* Option Card inside Dropdown */
+.opt-card {
+  background: #23252c;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.opt-card:hover {
+  background: #2a2d36;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Active Selected Card (matching native Astra dark card) */
+.opt-card.active-selected,
+.main-active-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #24262d;
+}
+
+.card-row-between {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.card-info-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.card-size {
+  font-size: 13px;
+  color: #8e929b;
+  margin-top: 2px;
+}
+
+.card-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Badge Выбран (Screenshot 2) */
+.badge-vybran {
+  background: #182d22;
+  color: #4ade80;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+/* Fast Delete Trash Icon Button (Screenshot 2) */
+.btn-fast-delete {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.btn-fast-delete:hover {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.15);
+  transform: scale(1.1);
+}
+
+.btn-fast-delete svg,
+.trash-icon {
+  width: 15px !important;
+  height: 15px !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  fill: none !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  flex-shrink: 0;
+}
+
+/* Download button inside Option Card */
+.opt-btn-download {
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  border: none;
+  background: #72a7fe;
+  color: #0b1120;
+  transition: all 0.15s ease;
+}
+
+.opt-btn-download:hover {
+  background: #8bbbff;
+}
+
+/* Download Card Progress (Screenshot 1) */
+.download-card-progress {
+  width: 100%;
+  background: #24262d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.download-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.download-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.download-card-stats {
+  font-size: 13px;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+.download-progress-track {
+  width: 100%;
+  height: 4px;
+  background: #18191e;
+  border-radius: 2px;
+  margin: 10px 0 12px 0;
+  overflow: hidden;
+}
+
+.download-progress-fill {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+/* Cancel Download Button (Screenshot 1) */
+.btn-cancel-download {
+  width: 100%;
+  height: 38px;
+  background: #f28574;
+  color: #0f172a;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-cancel-download:hover {
+  background: #f89687;
+  transform: translateY(-1px);
+}
+
+.btn-cancel-download:active {
+  transform: translateY(0);
+}
