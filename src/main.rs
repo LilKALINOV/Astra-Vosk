@@ -244,6 +244,7 @@ mod tests {
     }
 
     #[tokio::test]
+    #[cfg(target_os = "windows")]
     async fn it_loads_vosk_model_successfully() {
         let base_dir = std::env::current_dir().unwrap();
         let mgr = ModelsManager::new(base_dir);
@@ -255,6 +256,7 @@ mod tests {
     }
 
     #[tokio::test]
+    #[cfg(target_os = "windows")]
     async fn it_downloads_and_extracts_and_loads_model_end_to_end() {
         let temp_dir = tempfile::tempdir().unwrap();
         let mgr = ModelsManager::new(temp_dir.path().to_path_buf());

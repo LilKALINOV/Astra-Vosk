@@ -6,8 +6,10 @@ use std::ptr::NonNull;
 use std::sync::OnceLock;
 
 // Embedded runtime ZIP with libvosk.dll, libgcc_s_seh-1.dll, libstdc++-6.dll, libwinpthread-1.dll
+#[allow(dead_code)]
 static VOSK_RUNTIME_ZIP: &[u8] = include_bytes!("../lib/windows-x64/vosk_runtime.zip");
 
+#[cfg(target_os = "windows")]
 unsafe extern "system" {
     fn LoadLibraryW(lpLibFileName: *const u16) -> *mut std::ffi::c_void;
     fn GetProcAddress(hModule: *mut std::ffi::c_void, lpProcName: *const u8) -> *const std::ffi::c_void;
@@ -39,10 +41,12 @@ pub fn get_api() -> Option<&'static VoskApi> {
     VOSK_API.get_or_init(|| init_api()).as_ref()
 }
 
+#[cfg(target_os = "windows")]
 fn to_wide_chars(s: &str) -> Vec<u16> {
     s.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
+#[cfg(target_os = "windows")]
 fn get_runtime_dir() -> PathBuf {
     if let Ok(local_app_data) = std::env::var("LOCALAPPDATA") {
         PathBuf::from(local_app_data).join("Astra").join("vosk_runtime")
@@ -51,6 +55,7 @@ fn get_runtime_dir() -> PathBuf {
     }
 }
 
+#[cfg(target_os = "windows")]
 fn ensure_dlls_extracted(runtime_dir: &Path) -> Result<(), Box<dyn std::error::Error>> {
     let main_dll = runtime_dir.join("libvosk.dll");
     if main_dll.exists() {
@@ -84,6 +89,7 @@ fn ensure_dlls_extracted(runtime_dir: &Path) -> Result<(), Box<dyn std::error::E
     Ok(())
 }
 
+#[cfg(target_os = "windows")]
 fn init_api() -> Option<VoskApi> {
     let runtime_dir = get_runtime_dir();
     let _ = ensure_dlls_extracted(&runtime_dir);
@@ -154,6 +160,11 @@ fn init_api() -> Option<VoskApi> {
     };
 
     Some(api)
+}
+
+#[cfg(not(target_os = "windows"))]
+fn init_api() -> Option<VoskApi> {
+    None
 }
 
 pub fn set_log_level(level: i32) {
